@@ -1,6 +1,6 @@
 # TeleSec Workbench
 
-用于通信日志脱敏、表格批处理和文件加密的 Windows 桌面工具。本仓库提供软件下载与校验文件。
+用于通信日志脱敏、表格批处理和文件加密的 Windows 桌面工具。本仓库提供程序、版本源码压缩包与校验文件。
 
 ## Windows 64 位 · v1.1.0
 
@@ -9,11 +9,14 @@
 | 下载 | 大小 | 使用方式 |
 | --- | ---: | --- |
 | [**便携版 portable.exe**](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.1.0/TeleSec-Workbench-1.1.0-portable.exe) | 107.3 MiB | 双击运行，无需安装 |
-| [**安装版 setup.exe**](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.1.0/TeleSec-Workbench-1.1.0-setup.exe) | 119.2 MiB | 按向导安装，可创建快捷方式 |
+| [**安装版 setup.exe**](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.1.0/TeleSec-Workbench-1.1.0-setup.exe) | 119.2 MiB | 按向导安装，可创建快捷方式 | 
+| [**完整源码 source.zip**](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.1.0/TeleSec-Workbench-1.1.0-source.zip) | 156 KiB | 包含源码、测试、依赖锁文件和构建说明 |
+
+**下载源码请选上表中的完整源码 ZIP。** GitHub 自动生成的 “Source code” 压缩包只包含下载仓库的说明文件。
 
 [下载 SHA-256 校验文件](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.1.0/SHA256SUMS.txt)
 
-两个程序均未进行代码签名。运行前可在下载目录打开 PowerShell，执行 `Get-FileHash .\TeleSec-Workbench-1.1.0-*.exe -Algorithm SHA256`，与校验文件逐项比对。
+两个程序均未进行代码签名。运行前可在下载目录打开 PowerShell，执行 `Get-FileHash .\TeleSec-Workbench-1.1.0-* -Algorithm SHA256`，与校验文件逐项比对。
 
 ## 使用提示
 
