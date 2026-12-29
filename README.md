@@ -1,17 +1,18 @@
 # TeleSec Workbench
 
-**通信数据脱敏与文件加密工具** · Windows 64 位 · v1.2.0
+**通信数据脱敏与文件加密工具** · Windows 64 位 · v1.5.0
 
 TeleSec 在本机处理信令日志、工单、话单和文件。你可以遮住工单里的手机号，给多行话单中的同一号码分配相同的替代标记，或把整个抓包文件加密后交给有权限的同事。
 
-[下载便携版](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.2.0/TeleSec-Workbench-1.2.0-portable.exe) · [下载安装版](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.2.0/TeleSec-Workbench-1.2.0-setup.exe) · [下载完整源码](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.2.0/TeleSec-Workbench-1.2.0-source.zip) · [查看全部版本](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases)
+[下载便携版](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.5.0/TeleSec-Workbench-1.5.0-portable.exe) · [下载安装版](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.5.0/TeleSec-Workbench-1.5.0-setup.exe) · [下载完整源码](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.5.0/TeleSec-Workbench-1.5.0-source.zip) · [查看全部版本](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases)
 
 ## 功能总览
 
-点击模块名可直接查看操作界面。以下截图来自 Windows 版 v1.2.0，工单、话单、项目和日志均为演示数据。
+点击模块名可直接查看操作界面。外发检查截图来自 v1.5.0，其他界面沿用 v1.2.0 截图。工单、话单、项目和日志均为演示数据。
 
 | 你想做什么 | 打开哪个模块 | 可以得到什么 |
 | --- | --- | --- |
+| 把工单或一批文件发给协作方 | [外发检查](#review) | 按场景遮盖命中值，生成编号副本和检查报告 |
 | 分享一段排障日志，隐藏号码、IP 等字段 | [信令与文本清洗](#text) | 高亮预览、分类计数、可复制的处理结果 |
 | 批量处理话单，给不同列设置不同规则 | [话单与表格批处理](#tables) | 单独导出的 Excel 或 CSV，可保留时长等业务列 |
 | 交付完整的抓包、文档或压缩包 | [文件安全信封](#files) | 加密的 `.tsec` 文件，解密时校验完整性 |
@@ -21,34 +22,28 @@ TeleSec 在本机处理信令日志、工单、话单和文件。你可以遮住
 
 **已有处理结果**　[还原与核验](#restore) · [备份与换机](#backup) · [常见问题](#faq)
 
-**v1.2.0 更新**　新增还原核验与异常报告、单实例与写入冲突保护、空闲 10 分钟自动锁定。
+**v1.5.0 新增**　外发前可按场景选择处理范围，查看每个文件的命中位置。无需激活工作密钥，生成的脱敏副本无法还原。
 
 <a name="download"></a>
 
 ## 下载与启动
 
-便携版和安装版功能相同，任选一个即可。公开下载无需登录 GitHub。两个程序均未进行代码签名，建议运行前核对下载文件。
+无需登录 GitHub 即可下载。便携版和安装版功能相同，任选一个即可。两个程序均未进行代码签名，建议运行前核对文件。
 
-| 下载 | 大小 | 使用方式 |
-| --- | ---: | --- |
-| [**便携版 portable.exe**](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.2.0/TeleSec-Workbench-1.2.0-portable.exe) | 107.3 MiB | 双击运行，无需安装 |
-| [**安装版 setup.exe**](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.2.0/TeleSec-Workbench-1.2.0-setup.exe) | 119.2 MiB | 按向导安装，可创建快捷方式 |
-| [**完整源码 source.zip**](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.2.0/TeleSec-Workbench-1.2.0-source.zip) | 169 KiB | 包含源码、测试、依赖锁文件和构建说明 |
+| 文件 | 用途 |
+| --- | --- |
+| [便携版 portable.exe](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.5.0/TeleSec-Workbench-1.5.0-portable.exe) | 双击运行，无需安装 |
+| [安装版 setup.exe](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.5.0/TeleSec-Workbench-1.5.0-setup.exe) | 按向导安装，可创建快捷方式 |
+| [完整源码 source.zip](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.5.0/TeleSec-Workbench-1.5.0-source.zip) | 源码、截图、测试与依赖锁文件 |
+| [SHA256SUMS.txt](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.5.0/SHA256SUMS.txt) | 两个程序与源码包的 SHA-256 校验值 |
 
-在公开下载页获取项目源码时，请选文件名以 **`-source.zip`** 结尾的附件。GitHub 自动生成的 “Source code” 只包含下载仓库的说明文件。
+下载源码时请选 **TeleSec-Workbench-1.5.0-source.zip**。公开下载页自动生成的 “Source code” 仅包含该页面的说明和截图。
 
-<details>
-<summary>如何核对下载文件的 SHA-256</summary>
-
-下载 [SHA256SUMS.txt](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.2.0/SHA256SUMS.txt)，在下载目录打开 PowerShell，运行下面的命令。
+在下载目录打开 PowerShell，运行以下命令，按文件名与 SHA256SUMS.txt 核对完整哈希值。
 
 ```powershell
-Get-FileHash .\TeleSec-Workbench-1.2.0-* -Algorithm SHA256
+Get-ChildItem -File TeleSec-Workbench-1.5.0-* | Get-FileHash -Algorithm SHA256
 ```
-
-按文件名核对完整哈希值，英文字母大小写不影响比对。如果不一致，请暂停运行并重新下载。
-
-</details>
 
 > **从旧版升级**　先[备份项目密钥和令牌映射库](#backup)，再关闭旧版。使用原 Windows 账号启动新版并输入原主口令。如果意外看到「创建本地密钥簿」，请先核对账号和数据目录，避免误建新库。
 
@@ -90,6 +85,7 @@ A17 | 13812345678 | 10.20.30.40
 
 | 目标 | 选择 | 能否还原 | 需要保留什么 |
 | --- | --- | --- | --- |
+| 向其他部门分享脱敏工单或日志 | 外发检查 → 通用外发 | 否 | 保留原件，复核外发副本 |
 | 截图或展示时遮住部分字符 | 星号掩码 | 否 | 无需密钥，需要原值时保留原件 |
 | 对同一字段做去重、关联统计 | 单向安全哈希 | 否 | 再次匹配需使用同一密钥、字段类型和哈希算法 |
 | 保留号码等字段的格式，便于系统测试 | 保格式可逆加密 → 无状态 Feistel | 可以 | 原项目密钥、处理参数和任务编号 |
@@ -99,6 +95,46 @@ A17 | 13812345678 | 10.20.30.40
 **如何选择两种可逆引擎？** 如果测试系统只接受数字，可先用一小份样本验证保格式结果。如果需要让同事一眼分清真实值与替代值，优先选结构化令牌。数字仿真前缀仅供测试，不能保证与真实号码不重复。
 
 哈希模式支持 HMAC-SM3 和 HMAC-SHA256。相同输入在相同设置下可产生相同标记，便于跨表匹配。保留的前后缀、重复标记和上下文也可能让人关联记录，外发前仍需复核。
+
+<a name="review"></a>
+
+## 外发检查
+
+### 试一份模拟工单
+
+1. 在启动窗口点「取消」，打开「外发检查」→「粘贴文本」，点「填充模拟工单」。
+2. 选「通用外发」，点「开始检查」。右侧会列出 7 处命中，点「查看位置」可逐项对照。
+3. 检查上下文和保留的字段，勾选「我已核对处理范围」，再复制结果或另存副本。切换模板、修改输入后需要重新检查。离开模块或锁屏会清空当前检查结果。
+
+![外发检查使用通用外发模板，左侧为模拟工单，右侧为七处替换结果](docs/screenshots/review.png)
+
+| 模板 | 适合场景 | 输出示例 |
+| --- | --- | --- |
+| 通用外发 | 接收方无需原始标识 | 用 `【姓名】`、`【手机号】` 等标记替换命中值 |
+| 客服工单 | 需要按号码尾号核对 | 可识别的标准手机号显示为 `*******5678` |
+| 网络排障 | 需要判断网段或设备前缀 | IPv4 显示为 `10.20.*.*`，MAC 显示为 `02:AA:BB:**:**:**` |
+
+模板沿用 [11 类通信字段](#fields) 的识别规则，另增姓名、联系地址、账号、银行卡号、口令或令牌 5 类。新增类别依赖明确的字段名，例如 `姓名：示例客户`、`装机地址=示例路`、`account`、`bank_card` 和 `api_key`。没有标签的姓名、别名、分散在多个字段里的信息可能漏检。一个标签后的整段文字也可能被一起遮盖。
+
+### 批量检查和保存
+
+切换到「多文件检查」，点「选择文件并检查」后可一次选中多种格式。点击左侧文件名可查看该文件的处理结果。示例中的 6 个文件有 4 个可生成副本，另有 1 个未命中、1 个 JSON 格式错误。
+
+![多文件检查使用网络排障模板，展示各文件的命中数、编号、未命中和跳过原因](docs/screenshots/batch.png)
+
+| 输入 | 处理规则 |
+| --- | --- |
+| 粘贴文本、TXT、LOG | 粘贴限 10 万字符。文本按行处理，超长行请拆分。文件优先读取 UTF-8，兼容可往返转换的 GB18030，输出 UTF-8 |
+| JSON、XML | 使用 UTF-8 文件导入。JSON 命中的数字转成字符串标记。XML 会移除注释和处理指令，拒绝 DTD 和实体声明 |
+| CSV | 逗号分隔，首行为完整表头。行列数不一致、引号异常或输出含可疑公式时跳过。输出 UTF-8 BOM |
+| XLS、XLSX | 只接收单张可见工作表，遇到公式、隐藏行列或合并单元格时跳过。按显示文本生成新 XLSX，不保留样式、图片、批注和宏 |
+
+- 每批最多 20 份，单份不超过 5 MiB，输入合计最多 20 MiB，批次结果最多 32 MiB。单表最多 20 万格。
+- 文件预览最多 24,000 个字符，每份最多列出前 100 处位置。计数覆盖全部命中。外发前请打开完整副本，复核表头、字段名、无标签内容及业务上下文。
+- 「另存脱敏副本」在选定位置新建 `TeleSec-xxxxxxxx` 目录，以 `review-01.log` 等编号命名。未命中或处理失败的文件不生成副本。原件保持不变。
+- 「保存检查报告」另存 JSON，记录模板、文件序号、处理状态、分类计数、位置和副本编号，不写入原文、原文件名或路径。
+
+**未命中仍需人工检查。** 外发检查没有还原功能。如需还原，请保留原件或选择可逆处理方式。仅在接收方确有需要时使用保留尾号或网络前缀的模板。
 
 <a name="text"></a>
 
@@ -127,7 +163,7 @@ A17 | 13812345678 | 10.20.30.40
 | 网络地址 | IPv4、IPv6、MAC | 支持常见 IP 写法，以及用冒号或短横线分隔的 MAC 地址 |
 | 身份与联系信息 | 居民身份证号 IDCARD、电子邮箱 EMAIL | 18 位身份证号会检查日期和校验位，邮箱按常见格式匹配 |
 
-以上共 11 类。**姓名、详细地址、自定义账号和自由文本中的隐私描述需要人工检查。** 不规范的号码、缺少标签的长数字或错误的校验位也可能造成漏识别。
+「信令与文本清洗」共识别以上 11 类。带标签的姓名、地址和账号可使用[外发检查](#review)，自由文本中的隐私描述仍需人工检查。 不规范的号码、缺少标签的长数字或错误的校验位也可能造成漏识别。
 
 <a name="tables"></a>
 
