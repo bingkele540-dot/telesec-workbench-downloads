@@ -1,10 +1,12 @@
 # TeleSec Workbench
 
-**通信数据脱敏与文件加密工具** · Windows 64 位 · v1.6.0
+**通信数据脱敏与文件加密工具** · Windows 64 位 · v1.7.0
+
+[数据关联中心使用说明](docs/v1.7.0.md)　可从多份授权资料整理用户号码对应表，按账期批量核验审计报表。
 
 TeleSec 在本机处理信令日志、工单、话单和文件。你可以遮住工单里的手机号，给多行话单中的同一号码分配相同的替代标记，或把整个抓包文件加密后交给有权限的同事。
 
-[下载便携版](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.6.0/TeleSec-Workbench-1.6.0-portable.exe) · [下载安装版](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.6.0/TeleSec-Workbench-1.6.0-setup.exe) · [下载完整源码](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.6.0/TeleSec-Workbench-1.6.0-source.zip) · [Gitee 分卷下载](https://gitee.com/bingkele540/telesec-workbench-downloads/releases/tag/v1.6.0) · [使用说明](docs/v1.6.0.md)
+[下载便携版](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.7.0/TeleSec-Workbench-1.7.0-portable.exe) · [下载安装版](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.7.0/TeleSec-Workbench-1.7.0-setup.exe) · [下载完整源码](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.7.0/TeleSec-Workbench-1.7.0-source.zip) · [月审模拟样例](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.7.0/TeleSec-Workbench-1.7.0-samples.zip) · [使用说明](docs/v1.7.0.md)
 
 ![深色工作台首页，顶部显示本次处理、脱敏字段和待复核数，中央可拖入文件](docs/screenshots/v1.6.0/home.png)
 
@@ -17,15 +19,22 @@ TeleSec 在本机处理信令日志、工单、话单和文件。你可以遮住
 
 </details>
 
+## V1.7.0 数据关联中心
+
+在「用户基础资料」中选择授权文件或目录，在「待核验审计报表」中选择月度报表。确认账期和字段后，可先提取用户号码对应表，也可直接批量核验。只有唯一匹配且原号码可见位一致的记录才会回填，异常行可追溯到源表。
+
+![数据关联中心的三表关联规则与默认遮盖的号码预览，使用模拟数据](docs/screenshots/v1.7.0/link-rules.png)
+
 ## 功能总览
 
-点击模块名查看操作步骤。以下截图均来自 v1.6.0，使用独立测试环境中的模拟数据。
+点击模块名查看操作步骤。以下旧版模块截图来自 v1.6.0，使用独立测试环境中的模拟数据。
 
 | 你想做什么 | 打开哪个模块 | 可以得到什么 |
 | --- | --- | --- |
 | 把工单或一批文件发给协作方 | [外发检查](#review) | 按场景遮盖命中值，生成编号副本和检查报告 |
 | 分享一段排障日志，隐藏号码、IP 等字段 | [文本脱敏](#text) | 高亮预览、分类计数、可复制的处理结果 |
 | 批量处理话单，给不同列设置不同规则 | [表格批处理](#tables) | 单独导出的 Excel 或 CSV，可保留时长等业务列 |
+| 按用户标识核验整批财务报表 | [数据关联中心](docs/v1.7.0.md) | 跨表建立对应关系，生成独立的核验副本、异常清单和处理报告 |
 | 交付完整的抓包、文档或压缩包 | [文件安全信封](#files) | 加密的 `.tsec` 文件，解密时校验完整性 |
 | 管理多个项目，交接密钥或查询令牌 | [密钥管理与审计](#keys) | 项目密钥、加密备份、映射查询和本地操作记录 |
 
@@ -43,19 +52,20 @@ TeleSec 在本机处理信令日志、工单、话单和文件。你可以遮住
 
 | 文件 | 用途 |
 | --- | --- |
-| [便携版 portable.exe](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.6.0/TeleSec-Workbench-1.6.0-portable.exe) | 双击运行，无需安装 |
-| [安装版 setup.exe](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.6.0/TeleSec-Workbench-1.6.0-setup.exe) | 按向导安装，可创建快捷方式 |
-| [完整源码 source.zip](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.6.0/TeleSec-Workbench-1.6.0-source.zip) | 源码、截图、测试与依赖锁文件 |
-| [SHA256SUMS.txt](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.6.0/SHA256SUMS.txt) | 两个程序与源码包的 SHA-256 校验值 |
+| [便携版 portable.exe](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.7.0/TeleSec-Workbench-1.7.0-portable.exe) | 双击运行，无需安装 |
+| [安装版 setup.exe](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.7.0/TeleSec-Workbench-1.7.0-setup.exe) | 按向导安装，可创建快捷方式 |
+| [完整源码 source.zip](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.7.0/TeleSec-Workbench-1.7.0-source.zip) | 源码、截图、测试与依赖锁文件 |
+| [月审模拟样例](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.7.0/TeleSec-Workbench-1.7.0-samples.zip) | 解压后按 [使用说明](docs/v1.7.0.md) 选择 2026 年 12 月，体验跨表核验 |
+| [SHA256SUMS.txt](https://github.com/bingkele540-dot/telesec-workbench-downloads/releases/download/v1.7.0/SHA256SUMS.txt) | 两个程序、源码包和样例包的 SHA-256 校验值 |
 
-**从 Gitee 下载**　打开 [v1.6.0 发行页](https://gitee.com/bingkele540/telesec-workbench-downloads/releases/tag/v1.6.0)，在便携版（portable）和安装版（setup）中任选一种，下载同名的 `.7z.001`、`.7z.002` 两个分卷。把它们放在同一目录，用 7-Zip 打开 `.001` 解压，运行得到的 EXE。请使用同一平台的校验清单，Gitee 清单还包含四个分卷的哈希值。
+**Gitee 旧版存档**　打开 [v1.6.0 发行页](https://gitee.com/bingkele540/telesec-workbench-downloads/releases/tag/v1.6.0)，在便携版（portable）和安装版（setup）中任选一种，下载同名的 `.7z.001`、`.7z.002` 两个分卷。把它们放在同一目录，用 7-Zip 打开 `.001` 解压，运行得到的 EXE。请使用同一平台的校验清单，Gitee 清单还包含四个分卷的哈希值。
 
-下载源码时请选 **TeleSec-Workbench-1.6.0-source.zip**。公开下载页自动生成的 “Source code” 仅包含该页面的说明和截图。
+下载源码时请选 **TeleSec-Workbench-1.7.0-source.zip**。公开下载页自动生成的 “Source code” 仅包含该页面的说明和截图。
 
 在下载目录打开 PowerShell，运行以下命令，按文件名与 SHA256SUMS.txt 核对完整哈希值。
 
 ```powershell
-Get-ChildItem -File TeleSec-Workbench-1.6.0-* | Get-FileHash -Algorithm SHA256
+Get-ChildItem -File TeleSec-Workbench-1.7.0-* | Get-FileHash -Algorithm SHA256
 ```
 
 > **从旧版升级**　先[备份项目密钥和令牌映射库](#backup)，再关闭旧版。使用原 Windows 账号启动新版并输入原主口令。如果意外看到「创建本地密钥簿」，请先核对账号和数据目录，避免误建新库。
@@ -117,7 +127,7 @@ A17 | 13812345678 | 10.20.30.40
 
 1. 在首页打开「外发检查」→「粘贴文本」，点「填充模拟工单」。
 2. 选「通用外发」，点「开始检查」。右侧会列出 7 处命中，点「查看位置」可逐项对照。
-3. 检查上下文和保留的字段，勾选「我已核对处理范围」，再复制结果或另存副本。切换模板、修改输入后需要重新检查。v1.6.0 可从首页返回当前批次，锁屏时会清空当前检查结果。
+3. 检查上下文和保留的字段，勾选「我已核对处理范围」，再复制结果或另存副本。切换模板、修改输入后需要重新检查。可从首页返回当前批次，锁屏时会清空当前检查结果。
 
 ![外发检查使用通用外发模板，左侧为模拟工单，右侧为七处替换结果](docs/screenshots/v1.6.0/review.png)
 
@@ -356,8 +366,8 @@ A17 | 13812345678 | 10.20.30.40
 | 执行测试 | `npm test` | 运行核心模块、安全回归和数据可靠性测试 |
 | 构建应用 | `npm run build` | 生成 `out/` 目录 |
 | 检查界面流程 | `npm run test:smoke` | 在独立用户目录中测试构建产物，模拟文件对话框和剪贴板 |
-| 打包 Windows 版本 | `npm run dist:win` | 在 `release/1.6.0/` 生成便携版、安装版和解包目录 |
-| 检查打包产物 | `node tests/smoke.cjs release/1.6.0/win-unpacked/resources/app.asar` | 对打包后的应用执行界面流程测试 |
+| 打包 Windows 版本 | `npm run dist:win` | 在 `release/1.7.0/` 生成便携版、安装版和解包目录 |
+| 检查打包产物 | `node tests/smoke.cjs release/1.7.0/win-unpacked/resources/app.asar` | 对打包后的应用执行界面流程测试 |
 | 检查依赖 | `npm audit` | 检查 npm 依赖已知公告。SheetJS 使用官方 tarball，版本更新需单独跟踪 |
 
 ### 源码目录
